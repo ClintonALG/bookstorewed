@@ -1,0 +1,84 @@
+﻿@model List<QL_Sach_Web.Models.SACH>
+
+@{
+    ViewBag.Title = "Trang chủ";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";  // Dùng layout chính
+}
+
+<!-- Banner -->
+<div class="banner">
+    <a href="https://facebook.com/">
+        <img src="https://i.ibb.co/4jR3M4Q/38549344-8620842.jpg" alt="Banner" class="banner__image" />
+    </a>
+</div>
+
+<!-- Danh sách Sách Nổi Bật -->
+<section class="featured-books" id="books">
+    <div class="container">
+        <h2 class="text-center mb-4">Sách Nổi Bật</h2>
+        <div class="row">
+            @foreach (var book in Model)
+            {
+                <div class="col-md-3 mb-4">
+                    <div class="book-card border rounded p-3">
+                        <img src="@book.image" class="img-fluid" alt="@book.TenSach">
+                        <h5 class="book-title text-center mt-3">@book.TenSach</h5>
+                        <p class="book-price text-center">@book.GiaBan.ToString("n0") đồng</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Đảm bảo ảnh sách có kích thước đồng đều */
+    .book-card img {
+        width: 100%; /* Đảm bảo ảnh chiếm toàn bộ chiều rộng của card */
+        height: 200px; /* Thiết lập chiều cao cố định */
+        object-fit: cover; /* Cắt ảnh sao cho phù hợp với khu vực chứa, không bị méo */
+        border-radius: 8px; /* Bo góc ảnh */
+    }
+
+    /* Card chứa hình ảnh và thông tin sách */
+    .book-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%; /* Đảm bảo chiều cao của card luôn đầy */
+    }
+
+    /* Tiêu đề sách */
+    .book-title {
+        font-size: 16px; /* Kích thước font cho tên sách */
+        font-weight: bold;
+        color: #333;
+    }
+
+    /* Giá bán sách */
+    .book-price {
+        font-size: 14px;
+        color: #d9534f;
+    }
+
+    /* Căn giữa nội dung */
+    .text-center {
+        text-align: center;
+    }
+
+    /* Nút xem chi tiết */
+    .btn-info {
+        background-color: #17a2b8;
+        color: white;
+        text-decoration: none;
+        padding: 5px 10px;
+        border-radius: 5px;
+        margin-top: 10px;
+    }
+
+        /* Hiệu ứng hover cho nút */
+        .btn-info:hover {
+            background-color: #138496;
+        }
+
+</style>

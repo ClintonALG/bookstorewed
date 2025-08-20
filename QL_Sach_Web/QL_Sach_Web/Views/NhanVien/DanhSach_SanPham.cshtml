@@ -1,0 +1,46 @@
+﻿@model List<QL_Sach_Web.Models.SACH>
+@{
+    ViewBag.Title = "DanhSach_NV";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">Danh Sách Sản Phẩm</h2>
+
+    <div class="d-flex justify-content-end mb-3">
+        <a href="/NhanVien/ADD_sach" class="btn btn-success">Thêm SÁCH</a>
+    </div>
+
+    <table class="table table-bordered border-dark table-striped table-hover text-center align-middle">
+        <thead class="table-primary">
+            <tr>
+                <th>Mã sách</th>
+                <th>Tên sách</th>
+                <th>Tác giả</th>
+                <th>Thể loại</th>
+                <th>Số lượng</th>
+                <th>Chỉnh sửa</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var sach in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(m => sach.MaSach)</td>
+                    <td>
+                        <a href="/NhanVien/Detail_SACH?masach=@sach.MaSach">@Html.DisplayFor(m => sach.TenSach)</a>
+                    </td>
+                    <td>@Html.DisplayFor(m => sach.TACGIA.TenTG)</td>
+                    <td>@Html.DisplayFor(m => sach.THELOAI.TenTL)</td>
+                    <td>@Html.DisplayFor(m => sach.SoLuong)</td>
+                    <td>
+                        <button class="btn btn-primary">
+                            <a href="/NhanVien/DELETE_sach?masach=@sach.MaSach" style="color: black; text-decoration: none;">Xóa</a>
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+

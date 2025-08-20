@@ -1,0 +1,36 @@
+﻿@model List<QL_Sach_Web.Models.HOADON>
+@{
+    ViewBag.Title = "DanhSach_KH";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">Danh Sách hóa đơn</h2>
+
+    <table class="table table-bordered border-dark table-striped table-hover text-center align-middle">
+        <thead class="table-primary">
+            <tr>
+                <th>Mã hóa đơn</th>
+                <th>Khách hàng</th>
+                <th>Nhân viên</th>
+                <th>Ngày lập</th>
+                <th>Tổng tiền</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var hoadon in Model)
+            {
+                <tr>
+                    <td>
+                        <a href="/NhanVien/DS_CT_HoaDon?MaHD=@hoadon.MaHD">@Html.DisplayFor(m => hoadon.MaHD)</a>
+                    </td>
+                    <td> @Html.DisplayFor(m => hoadon.KHACHHANG.HoVaTen) </td>
+                    <td> @Html.DisplayFor(m => hoadon.NHANVIEN.HoVaTen) </td>
+                    <td>@Html.DisplayFor(m => hoadon.NgayLap)</td>
+                    <td>@Html.DisplayFor(m => hoadon.TongTien, new { @class = "form-control books-list__price" })</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+

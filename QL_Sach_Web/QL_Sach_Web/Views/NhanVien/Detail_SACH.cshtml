@@ -1,0 +1,66 @@
+﻿@model QL_Sach_Web.Models.SACH
+@{
+    ViewBag.Title = "Detail";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+<div class="container mt-4 p-4 bg-light rounded">
+    <div class="card shadow-sm">
+        <div class="card-header text-center bg-primary text-white">
+            <h2>Thông tin sách</h2>
+        </div>
+        <div class="book-details__image">
+            <img src="@Model.image" alt="" />
+        </div>
+        <div class="card-body">
+            <form>
+                <div class="mb-3 row">
+                    <label class="col-sm-4 col-form-label"><strong>Tên sách:</strong></label>
+                    <div class="col-sm-8">
+                        @Html.DisplayFor(model => model.TenSach, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="mb-3 row">
+                    <label class="col-sm-4 col-form-label"><strong>Tác giả:</strong></label>
+                    <div class="col-sm-8">
+                        @Html.DisplayFor(model => model.TACGIA.TenTG, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="mb-3 row">
+                    <label class="col-sm-4 col-form-label"><strong>Thể loại:</strong></label>
+                    <div class="col-sm-8">
+                        @Html.DisplayFor(model => model.THELOAI.TenTL, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="mb-3 row">
+                    <label class="col-sm-4 col-form-label"><strong>NXB:</strong></label>
+                    <div class="col-sm-8">
+                        @Html.DisplayFor(model => model.NXB.TenNXB, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="mb-3 row">
+                    <label class="col-sm-4 col-form-label"><strong>Số lượng:</strong></label>
+                    <div class="col-sm-8">
+                        @Html.DisplayFor(model => model.SoLuong, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="mb-3 row">
+                    <label class="col-sm-4 col-form-label"><strong>Giá bán:</strong></label>
+                    <div class="col-sm-8">
+                        @Html.DisplayFor(model => model.GiaBan, new { @class = "form-control books-list__price" })
+                    </div>
+                </div>
+                <div class="mb-3 row">
+                    <label class="col-sm-4 col-form-label"><strong>Mô tả:</strong></label>
+                    <div class="col-sm-8">
+                        @Html.DisplayFor(model => model.MoTa, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="text-center">
+                    <a href="/NhanVien/Update_sach?masach=@Model.MaSach" class="menu-list__item menu-list__item--signin" ">Cập Nhật</a>
+                    <a href="@Url.Action("DanhSach_SanPham", "NhanVien")" class="btn btn-secondary">Quay lại</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

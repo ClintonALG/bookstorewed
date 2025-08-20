@@ -1,0 +1,42 @@
+﻿@model QL_Sach_Web.Models.KHACHHANG
+@{
+    ViewBag.Title = "Detail";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+<div class="container mt-4 p-4 bg-light rounded">
+    <div class="card shadow-sm">
+        <div class="card-header text-center bg-primary text-white">
+            <h2>Thông tin tài khoản</h2>
+        </div>
+        <div class="card-body">
+            <form method="post" action="@Url.Action("Delete_KH", "NhanVien")">
+                @Html.HiddenFor(model => model.MaKhach)
+                <div class="mb-3 row">
+                    <label class="col-sm-4 col-form-label"><strong>Họ và tên:</strong></label>
+                    <div class="col-sm-8">
+                        @Html.DisplayFor(model => model.HoVaTen, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="mb-3 row">
+                    <label class="col-sm-4 col-form-label"><strong>SDT:</strong></label>
+                    <div class="col-sm-8">
+                        @Html.DisplayFor(model => model.SDT, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="mb-3 row">
+                    <label class="col-sm-4 col-form-label"><strong>Địa chỉ:</strong></label>
+                    <div class="col-sm-8">
+                        @Html.DisplayFor(model => model.DChi, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Bạn có chắc chắn muốn xóa vị khách này không?')">Xóa</button>
+                </div>
+                <div class="text-center">
+                    <a href="/NhanVien/DanhSach_KH" class="btn btn-secondary">Quay lại</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

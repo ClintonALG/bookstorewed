@@ -1,0 +1,53 @@
+﻿@model List<QL_Sach_Web.Models.TK_NHANVIEN>
+@{
+    ViewBag.Title = "DanhSach_NV";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">Danh Sách Nhân Viên</h2>
+
+    <!-- Nút Thêm Nhân Viên -->
+    <div class="d-flex justify-content-end mb-3">
+        <a href="/NhanVien/Register" class="btn btn-success">Thêm Nhân Viên</a>
+    </div>
+
+    <!-- Bảng Danh Sách Nhân Viên -->
+    <table class="table table-bordered border-dark table-striped table-hover text-center align-middle">
+        <thead class="table-primary">
+            <tr>
+                <th>Mã Nhân Viên</th>
+                <th>Họ và Tên</th>
+                <th>Chức Vụ</th>
+                <th>Lương</th>
+                <th>Địa chỉ</th>
+                <th>Email</th>
+                <th>Chỉnh sửa</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var nhanVien in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(m => nhanVien.NHANVIEN.MaNV)</td>
+                    <td>
+                        <a href="/NhanVien/Detail?MaNV=@nhanVien.NHANVIEN.MaNV">@Html.DisplayFor(m => nhanVien.NHANVIEN.HoVaTen)</a>
+                    </td>
+                    <td>@Html.DisplayFor(m => nhanVien.NHANVIEN.ChucVu)</td>
+                    <td>@Html.DisplayFor(m => nhanVien.NHANVIEN.Luong)</td>
+                    <td>@Html.DisplayFor(m => nhanVien.NHANVIEN.DChi)</td>
+                    <td>@Html.DisplayFor(m => nhanVien.NHANVIEN.Email)</td>
+                    <td>
+                        <button class="btn btn-primary">
+                            <a href="/NhanVien/Update?MaNV=@nhanVien.NHANVIEN.MaNV" style="color: black; text-decoration: none;">Cập nhật</a>
+                        </button>
+                        <button class="btn btn-primary">
+                            <a href="/NhanVien/Delete?MaNV=@nhanVien.NHANVIEN.MaNV" style="color: black; text-decoration: none;">Xóa</a>
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+

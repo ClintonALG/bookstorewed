@@ -1,0 +1,122 @@
+﻿@model QL_Sach_Web.Models.SACH
+@{
+    ViewBag.Title = "Update";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f9f9f9;
+        color: #333;
+    }
+
+    .login-container {
+        max-width: 500px;
+        margin: 50px auto;
+        padding: 20px;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .login-title {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #007bff;
+        font-size: 1.5rem;
+    }
+
+    .form-label {
+        font-weight: bold;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+
+    .btn-primary {
+        width: 100%;
+        padding: 10px;
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+    .text-danger {
+        font-size: 0.9rem;
+        color: #e74c3c;
+    }
+</style>
+
+<div class="container mt-4 p-4 bg-light rounded">
+    <div class="card shadow-sm">
+        <div class="card-header text-center bg-primary text-white">
+            <h2>Cập nhật thông tin sách</h2>
+        </div>
+        <div class="card-body">
+            @using (Html.BeginForm("Update_sach", "NhanVien", FormMethod.Post))
+            {
+                @Html.HiddenFor(model => model.MaSach)
+                <div class="mb-3 row">
+                    <label class="col-sm-4 col-form-label"><strong>Tên sách:</strong></label>
+                    <div class="col-sm-8">
+                        @Html.DisplayFor(model => model.TenSach, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="mb-3 row">
+                    <label class="col-sm-4 col-form-label"><strong>Tác giả:</strong></label>
+                    <div class="col-sm-8">
+                        @Html.DisplayFor(model => model.TACGIA.TenTG, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="mb-3 row">
+                    <label class="col-sm-4 col-form-label"><strong>Thể loại:</strong></label>
+                    <div class="col-sm-8">
+                        @Html.DisplayFor(model => model.THELOAI.TenTL, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="mb-3 row">
+                    <label class="col-sm-4 col-form-label"><strong>NXB:</strong></label>
+                    <div class="col-sm-8">
+                        @Html.DisplayFor(model => model.NXB.TenNXB, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="mb-3 row">
+                    <div class="col-sm-8">
+                        @Html.LabelFor(model => model.SoLuong, "Số lượng", new { @class = "form-label" })
+                        @Html.TextBoxFor(model => model.SoLuong, new { @class = "form-control", placeholder = Model.SoLuong })
+                        @Html.ValidationMessageFor(model => model.SoLuong, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="mb-3 row">
+                    <div class="col-sm-8">
+                        @Html.LabelFor(model => model.GiaBan, "Giá bán", new { @class = "form-label" })
+                        @Html.TextBoxFor(model => model.GiaBan, new { @class = "form-control", placeholder = Model.GiaBan })
+                        @Html.ValidationMessageFor(model => model.GiaBan, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <input type="submit" class="btn-primary" value="Lưu thay đổi" />
+            }
+            <div class="text-center">
+                <a href="/NhanVien/DanhSach_SanPham" class="btn btn-secondary">Quay lại</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+

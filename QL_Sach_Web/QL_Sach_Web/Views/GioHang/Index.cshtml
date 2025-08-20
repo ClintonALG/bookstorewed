@@ -1,0 +1,65 @@
+﻿@model List<QL_Sach_Web.Models.GioHang>
+
+@{
+    ViewBag.Title = "Giỏ Hàng";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml"; // Layout chính của bạn
+}
+
+<div class="container mt-4">
+    <h2 class="text-center">@ViewBag.Title</h2>
+
+    @if (Model != null && Model.Count > 0)
+    {
+        double tongtien = 0; // Tổng tiền giỏ hàng
+        int i = 0; // Initialize index variable
+
+        <div class="container mt-5">
+            <h2 class="text-center text-primary mb-4">Danh Sách Hóa Đơn</h2>
+
+            <form method="post" action="@Url.Action("Index", "GioHang")">
+                <table class="table table-bordered border-dark table-striped table-hover text-center align-middle">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Tên Sách</th>
+                            <th>Đơn Giá</th>
+                            <th>Số Lượng</th>
+                            <th>Thành Tiền</th>
+                            <th>Chức Năng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var sp in Model)
+                        {
+                            <tr>
+                                <td>@Html.DisplayFor(m => sp.SACH.TenSach)</td>
+                                <td>@Html.DisplayFor(m => sp.DonGia)</td>
+                                <td>@Html.DisplayFor(m => sp.SoLuong)</td>
+                                <td>@Html.DisplayFor(m => sp.ThanhTien)</td>
+                                <td>
+                                    <a href="@Url.Action("XoaKhoiGio", "GioHang", new { masach = sp.MaSach })" class="btn btn-danger">Xóa</a>
+                                </td>
+                            </tr>
+                            tongtien += sp.ThanhTien;
+
+                            i++; // Increment index variable
+                        }
+                    </tbody>
+                </table>
+
+                <div class="text-end fw-bold">
+                    Tổng tiền: @tongtien.ToString("n0") đồng
+                </div>
+
+                <div class="text-center mt-3">
+                    <button>
+                        <a href="/GioHang/ThanhToan">Thanh Toán</a>
+                    </button>
+                </div>
+            </form>
+        </div>
+    }
+    else
+    {
+        <p class="alert alert-danger text-center">Giỏ hàng của bạn đang trống!</p>
+    }
+</div>

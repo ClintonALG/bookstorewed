@@ -1,0 +1,144 @@
+﻿@model QL_Sach_Web.Models.SACH
+
+@{
+    ViewBag.Title = "Detail";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+<div class="book-details">
+    <div class="book-details__image">
+        <img src="@Model.image" alt="" />
+    </div>
+    <div class="book-details__info">
+        <iconify-icon icon="emojione:star"></iconify-icon>
+        <iconify-icon icon="emojione:star"></iconify-icon>
+        <iconify-icon icon="emojione:star"></iconify-icon>
+        <iconify-icon icon="emojione:star"></iconify-icon>
+        <iconify-icon icon="emojione:star"></iconify-icon>
+        <h3 class="book-details__heading">@Model.TenSach</h3>
+        <p class="book-details__author">@Model.TACGIA.TenTG</p>
+        <p class="books-details__price">@Model.GiaBan</p>
+
+        <div class="book-details__btn">
+            <button>
+                <a href="/GioHang/ThemVaoGio?id=@Model.MaSach">Thêm vào giỏ</a>
+            </button>
+        </div>
+        <h4 class="book-details__subheading">Mô tả</h4>
+        <p class="book-details__description">
+            @Model.MoTa
+        </p>
+        
+    </div>
+</div>
+<style>
+    .books-list__info .books-list__btn,
+    .book-details__btn {
+        font-family: var(--normal-font);
+        border: none;
+        margin-bottom: 14px;
+    }
+
+        .books-list__btn button,
+        .book-details__btn button {
+            color: var(--primary-color);
+            background-color: #fff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1.5px solid var(--primary-color);
+            font-size: 1rem;
+            margin-bottom: 12px;
+            transition: all ease 0.3s;
+        }
+
+            .books-list__btn button:nth-child(2),
+            .book-details__btn button:nth-child(2) {
+                color: var(--secondary-text-color);
+                border: 1.5px solid var(--secondary-text-color);
+            }
+
+            .books-list__btn button:nth-child(1):hover,
+            .book-details__btn button:nth-child(1):hover {
+                color: #fff;
+                background-color: var(--primary-color);
+                cursor: pointer;
+            }
+
+            .books-list__btn button:nth-child(2):hover,
+            .book-details__btn button:nth-child(2):hover {
+                color: #fff;
+                background-color: var(--secondary-text-color);
+                cursor: pointer;
+            }
+
+    .book-details {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        max-width: 960px;
+    }
+
+    .book-details__image {
+        min-width: 240px;
+        max-width: 280px;
+        align-self: flex-start;
+        margin-top: 24px;
+    }
+
+    .book-details__info {
+        padding: 20px;
+    }
+
+    .book-details__heading {
+        font-family: var(--heading-font);
+        font-size: 2rem;
+        color: var(--main-color);
+        margin-bottom: 12px;
+    }
+
+    .book-details__author {
+        font-family: var(--normal-font);
+        font-size: 1.5rem;
+        color: var(--secondary-text-color);
+        margin-bottom: 12px;
+    }
+
+    .books-details__price {
+        font-family: var(--normal-font);
+        font-size: 1.4rem;
+        color: var(--primary-color);
+        margin: 12px 0;
+        font-weight: 600;
+    }
+
+    .book-details__info iconify-icon {
+        font-size: 2rem;
+    }
+
+    .book-details__btn button {
+        font-size: 1.2rem;
+    }
+
+        .book-details__btn button:nth-child(2) {
+            margin-left: 12px;
+        }
+
+    .book-details__subheading {
+        font-size: 1.2rem;
+        color: var(--secondary-text-color);
+        margin-bottom: 12px;
+        font-weight: 600;
+        line-height: 1.4;
+        margin-top: 12px;
+        font-family: var(--normal-font);
+    }
+
+    .book-details__description {
+        font-family: var(--normal-font);
+        font-size: 1.1rem;
+        line-height: 1.8;
+        margin-bottom: 12px;
+    }
+</style>
+

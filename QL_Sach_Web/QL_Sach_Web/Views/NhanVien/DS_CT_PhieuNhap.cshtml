@@ -1,0 +1,43 @@
+﻿@model List<QL_Sach_Web.Models.CT_PHIEUNHAP>
+@{
+    ViewBag.Title = "DanhSach_KH";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">Danh Sách phiếu nhập @ViewBag.id</h2>
+
+    <table class="table table-bordered border-dark table-striped table-hover text-center align-middle">
+        <thead class="table-primary">
+            <tr>
+                <th>Mã CT phiếu nhập</th>
+                <th>Tên sách</th>
+                <th>Tác giả</th>
+                <th>Nhà xuất bản</th>
+                <th>Thể loại</th>
+                <th>Số lượng</th>
+                <th>Giá bán</th>
+                <th>Mô tả</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ctphieunhap in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(m => ctphieunhap.MaCTPN)</td>
+                    <td> @Html.DisplayFor(m => ctphieunhap.TenSach) </td>
+                    <td>@Html.DisplayFor(m => ctphieunhap.TenTG)</td>
+                    <td>@Html.DisplayFor(m => ctphieunhap.TenNXB)</td>
+                    <td> @Html.DisplayFor(m => ctphieunhap.TenTL) </td>
+                    <td>@Html.DisplayFor(m => ctphieunhap.SoLuong)</td>
+                    <td>@Html.DisplayFor(m => ctphieunhap.GiaBan, new { @class = "form-control books-list__price" })</td>
+                    <td>@Html.DisplayFor(m => ctphieunhap.MoTa)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <div class="text-center">
+        <a href="@Url.Action("DS_PhieuNhap", "NhanVien")" class="btn btn-secondary">Quay lại</a>
+    </div>
+</div>
+

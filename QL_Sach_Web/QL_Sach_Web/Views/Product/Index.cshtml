@@ -1,0 +1,392 @@
+﻿@model  List<QL_Sach_Web.Models.SACH>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+<div class="search">
+    <form name="search" class="search__form" action="/Product/index">
+        <input placeholder="Nhập tên sách muốn tìm"
+               id="search"
+               name="search"
+               type="search"
+               value="@ViewBag.Search" />
+        <button type="submit">
+            <iconify-icon icon="heroicons-solid:search"></iconify-icon>
+        </button>
+    </form>
+</div>
+<div class="genres-slider">
+    <h2 class="genres-slider__title">Thể loại</h2>
+    <div class="genres-slider__container">
+        <button class="slider-button prev" onclick="moveSlider(-1)">
+            <iconify-icon icon="grommet-icons:form-previous"
+                          tyle="color: white"></iconify-icon>
+        </button>
+        <div class="genres-slider__item">
+            <a href="/product/SelectCatories/TL001">
+                <iconify-icon icon="fluent-emoji-flat:blue-book"></iconify-icon>
+            </a>
+            <p class="genres-slider__title">Tiểu thuyết</p>
+        </div>
+        <div class="genres-slider__item">
+            <a href="/product/SelectCatories/TL002">
+                <iconify-icon icon="emojione-v1:microscope"></iconify-icon>
+            </a>
+            <p class="genres-slider__title">Khoa học</p>
+        </div>
+        <div class="genres-slider__item">
+            <a href="/product/SelectCatories/TL003">
+                <iconify-icon icon="twemoji:hourglass-done"></iconify-icon>
+            </a>
+            <p class="genres-slider__title">Lịch sử</p>
+        </div>
+        <div class="genres-slider__item">
+            <a href="/product/SelectCatories/TL004">
+                <iconify-icon icon="twemoji:world-map"></iconify-icon>
+            </a>
+            <p class="genres-slider__title">Địa lý</p>
+        </div>
+        <div class="genres-slider__item">
+            <a href="/product/SelectCatories/TL005">
+                <iconify-icon icon="noto:gear"></iconify-icon>
+            </a>
+            <p class="genres-slider__title">Kỹ thuật</p>
+        </div>
+        <div class="genres-slider__item">
+            <a href="/product/SelectCatories/TL006">
+                <iconify-icon icon="twemoji:brain"></iconify-icon>
+            </a>
+            <p class="genres-slider__title">Tâm lý học</p>
+        </div>
+        <div class="genres-slider__item">
+            <a href="/product/SelectCatories/TL007">
+                <iconify-icon icon="emojione:left-speech-bubble"></iconify-icon>
+            </a>
+            <p class="genres-slider__title">Ngôn ngữ</p>
+        </div>
+
+        <div class="genres-slider__item">
+            <a href="/product/SelectCatories/TL008">
+                <iconify-icon icon="fa-solid:theater-masks"
+                              style="color: #1d7587"></iconify-icon>
+            </a>
+            <p class="genres-slider__title">Văn hóa</p>
+        </div>
+        <div class="genres-slider__item">
+            <a href="/product/SelectCatories/TL009">
+                <iconify-icon icon="noto:dollar-banknote"></iconify-icon>
+            </a>
+            <p class="genres-slider__title">Kinh tế</p>
+        </div>
+        <div class="genres-slider__item">
+            <a href="/product/SelectCatories/TL011">
+                <iconify-icon icon="fxemoji:graduationcap"></iconify-icon>
+            </a>
+            <p class="genres-slider__title">Giáo dục</p>
+        </div>
+        <div class="genres-slider__item">
+            <a href="/product/SelectCatories/TL015">
+                <iconify-icon icon="fluent-emoji-flat:desktop-computer"></iconify-icon>
+            </a>
+            <p class="genres-slider__title">Tin học</p>
+        </div>
+        <div class="genres-slider__item">
+            <a href="/product/SelectCatories/TL018">
+                <iconify-icon icon="flat-color-icons:idea"></iconify-icon>
+            </a>
+            <p class="genres-slider__title">Triết học</p>
+        </div>
+        <div class="genres-slider__item">
+            <a href="/product/SelectCatories/TL019">
+                <iconify-icon icon="emojione:atom-symbol"></iconify-icon>
+            </a>
+            <p class="genres-slider__title">Vật lý</p>
+        </div>
+        <div class="genres-slider__item">
+            <a href="/product/SelectCatories/TL016">
+                <iconify-icon icon="noto:medical-symbol"></iconify-icon>
+            </a>
+            <p class="genres-slider__title">Y học</p>
+        </div>
+        <div class="genres-slider__item">
+            <a href="/product/SelectCatories/TL020">
+                <iconify-icon icon="noto:test-tube"></iconify-icon>
+            </a>
+            <p class="genres-slider__title">Hóa học</p>
+        </div>
+        <button class="slider-button next" onclick="moveSlider(1)">
+            <iconify-icon icon="grommet-icons:form-next"
+                          style="color: white"></iconify-icon>
+        </button>
+    </div>
+</div>
+<div class="filter">
+    <h3>Bộ lọc</h3>
+    <ul class="filter-option">
+        <li class="filter__item"><a href="/Product/SortByPrice/1">Sắp xếp tăng dần</a></li>
+        <li class="filter__item"><a href="/Product/SortByPrice/2">Sắp xếp giảm dần</a></li>
+    </ul>
+</div>
+<div class="books">
+    <h2>Dành cho bạn</h2>
+    <ul class="books-list">
+        @foreach (var item in Model)
+        {
+            <li class="books-list__item">
+                <a href="">
+                    <img src="@item.image"
+                         alt=""
+                         class="books-list__image" />
+                </a>
+                <div class="books-list__info">
+                    <p class="books-list__rating">
+                        <iconify-icon icon="emojione:star"></iconify-icon><iconify-icon icon="emojione:star"></iconify-icon><iconify-icon icon="emojione:star"></iconify-icon><iconify-icon icon="emojione:star"></iconify-icon><iconify-icon icon="emojione:star"></iconify-icon>
+                    </p>
+                    <a href="/Product/Detail/@item.MaSach" class="books-list__title">@item.TenSach</a>
+                    <p class="books-list__author">@item.TACGIA.TenTG</p>
+                    <p class="books-list__price">@item.GiaBan.ToString("C")</p>
+                    <div class="books-list__btn">
+                        <button>
+                            <a href="/GioHang/ThemVaoGio?id=@item.MaSach">Thêm vào giỏ</a>
+                        </button>
+                    </div>
+                </div>
+            </li>
+        }
+
+    </ul>
+    <div class="pagination">
+        <ul class="pagination-list">
+            <!-- Nút Previous -->
+            @if (ViewBag.Page > 1)
+            {
+                <li class="pagination__item">
+                    <a href="/Product/Paging/@(ViewBag.Page-1)" class="pagination__link">Previous</a>
+                </li>
+            }
+
+            <!-- Các số trang -->
+            @for (int i = 1; i <= 5; i++)
+            {
+                if (i == ViewBag.Page)
+                {
+                    <li class="pagination__item active">
+                        <span class="pagination__link">@i</span>
+                    </li>
+                }
+                else
+                {
+                    <li class="pagination__item">
+                        <a href="/Product/Paging/@i" class="pagination__link">@i</a>
+                    </li>
+                }
+            }
+
+            <!-- Nút Next -->
+            @if (ViewBag.Page < ViewBag.MaxPage)
+            {
+                <li class="pagination__item">
+                    <a href="/Product/Paging/@(ViewBag.Page+1)" class="pagination__link">Next</a>
+                </li>
+            }
+        </ul>
+    </div>
+    <style>
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .pagination-list {
+            display: flex;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .pagination__item {
+            margin: 0 5px;
+        }
+
+        .pagination__link {
+            display: block;
+            padding: 8px 16px;
+            text-decoration: none;
+            color: #333;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .pagination__item.active .pagination__link {
+            background-color: #be5935;
+            color: white;
+            border-color: #be5935;
+        }
+
+        .pagination__link:hover:not(.active) {
+            background-color: #f8f9fa;
+        }
+
+        .genres-slider {
+  margin-top: 60px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.genres-slider__heading {
+  font-family: var(--heading-font);
+  font-size: 2rem;
+  color: var(--main-color);
+  margin-bottom: 12px;
+}
+.genres-slider__list {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.genres-slider__item {
+  list-style: none;
+  border-radius: 4px;
+  padding: 8px 12px;
+  background-color: var(--secondary-text-color);
+  font-family: var(--normal-font);
+  color: #fff;
+}
+.genres-slider__item a {
+  text-decoration: none;
+  color: #fff;
+}
+.genres-slider__item:hover {
+  background-color: var(--primary-color);
+}
+
+/* ============================ */
+.genres-slider-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.slider-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.genres-slider__container {
+  display: flex;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  gap: 20px;
+  padding: 10px 0;
+}
+
+.genres-slider__item {
+  min-width: 120px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.genres-slider__item:hover {
+  transform: scale(1.05);
+}
+
+.genres-slider__item a {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.genres-slider__item iconify-icon {
+  font-size: 2.5rem;
+}
+
+
+
+.slider-button {
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 50%;
+  position: absolute;
+  z-index: 1;
+  transition: background 0.3s ease;
+}
+
+.slider-button:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.prev {
+  left: 14%;
+  z-index: 1;
+}
+
+.next {
+  right: 14%;
+  z-index: 1;
+}
+@@media screen and (max-width: 768px) {
+  .prev {
+    left: 10px;
+    z-index: 1;
+  }
+
+  .next {
+    right: 10px;
+    z-index: 1;
+  }
+}
+    </style>
+    <script>
+        const slider = document.querySelector(".genres-slider__container");
+        let scrollAmount = 0;
+
+        function moveSlider(direction) {
+            const itemWidth =
+                document.querySelector(".genres-slider__item").offsetWidth + 20; // Include gap
+            scrollAmount += direction * (itemWidth * 3); // Move 3 items at a time
+
+            const maxScroll = slider.scrollWidth - slider.clientWidth;
+            scrollAmount = Math.max(0, Math.min(scrollAmount, maxScroll));
+
+            slider.scrollTo({
+                left: scrollAmount,
+                behavior: "smooth",
+            });
+        }
+
+        // Add touch support
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        slider.addEventListener("touchstart", (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        slider.addEventListener("touchend", (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const difference = touchStartX - touchEndX;
+
+            if (Math.abs(difference) > swipeThreshold) {
+                if (difference > 0) {
+                    moveSlider(1); // Swipe left
+                } else {
+                    moveSlider(-1); // Swipe right
+                }
+            }
+        }
+    </script>
+</div>
+

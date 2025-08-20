@@ -1,0 +1,100 @@
+﻿@model QL_Sach_Web.Models.TAIKHOAN
+@{
+    ViewBag.Title = "Register";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f9f9f9;
+        color: #333;
+    }
+
+    .login-container {
+        max-width: 500px;
+        margin: 50px auto;
+        padding: 20px;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .login-title {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #007bff;
+        font-size: 1.5rem;
+    }
+
+    .form-label {
+        font-weight: bold;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+
+    .btn-primary {
+        width: 100%;
+        padding: 10px;
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+    .text-danger {
+        font-size: 0.9rem;
+        color: #e74c3c;
+    }
+</style>
+
+<h2>Đăng kí tài khoản</h2>
+
+@using (Html.BeginForm("Register", "NhanVien", FormMethod.Post))
+{
+    <input type="hidden" name="role" value="user" />
+    <div class="row my-2">
+        <div class="col-md-2"></div>
+        <div class="col-md-6">
+            @Html.LabelFor(model => model.UserName, "Username")
+            @Html.TextBoxFor(model => model.UserName, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.UserName, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="row my-2">
+        <div class="col-md-2"></div>
+        <div class="col-md-6">
+            @Html.LabelFor(model => model.PassWord, "Password")
+            @Html.TextBoxFor(model => model.PassWord, new { @class = "form-control", type = "password" })
+            @Html.ValidationMessageFor(model => model.PassWord)
+        </div>
+    </div>
+    <div class="row my-2">
+        <div class="col-md-2"></div>
+        <div class="col-md-6">
+            @Html.Label("Retype Password", new { @for = "retypePassword" })
+            @Html.TextBox("retypePassword", "", new { @class = "form-control", type = "password" })
+            @Html.ValidationMessage("retypePassword", "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="row my-2">
+        <div class="col-md-2"></div>
+        <div class="col-md-6">
+            <input type="submit" value="Register" class="btn btn-primary" />
+        </div>
+    </div>
+}

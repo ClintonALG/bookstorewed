@@ -1,0 +1,145 @@
+﻿@model QL_Sach_Web.Models.NHANVIEN
+
+@{
+    ViewBag.Title = "Thêm Mới Khách Hàng";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f9f9f9;
+        color: #333;
+    }
+
+    .login-container {
+        max-width: 500px;
+        margin: 50px auto;
+        padding: 20px;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .login-title {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #007bff;
+        font-size: 1.5rem;
+    }
+
+    .form-label {
+        font-weight: bold;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+
+    .btn-primary {
+        width: 100%;
+        padding: 10px;
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+    .text-danger {
+        font-size: 0.9rem;
+        color: #e74c3c;
+    }
+</style>
+<div class="container mt-4 p-4 bg-light rounded">
+    <div class="card shadow-sm">
+        <div class="card-header text-center bg-primary text-white">
+            <h2>Thêm Thông Tin Nhân Viên</h2>
+        </div>
+        <div class="card-body">
+            @using (Html.BeginForm("ADD", "NhanVien", FormMethod.Post))
+            {
+                <div class="mb-3 row">
+                    <label class="col-sm-4 col-form-label"><strong>Mã Nhân Viên:</strong></label>
+                    <div class="col-sm-8">
+                        @Html.TextBoxFor(model => model.MaNV, new { @class = "form-control", maxlength = "10", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.MaNV, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="mb-3 row">
+                    <label class="col-sm-4 col-form-label"><strong>Họ và Tên:</strong></label>
+                    <div class="col-sm-8">
+                        @Html.TextBoxFor(model => model.HoVaTen, new { @class = "form-control", placeholder = "Nhập họ và tên của bạn" })
+                        @Html.ValidationMessageFor(model => model.HoVaTen, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="mb-3 row">
+                    <label class="col-sm-4 col-form-label"><strong>Địa chỉ:</strong></label>
+                    <div class="col-sm-8">
+                        @Html.TextBoxFor(model => model.DChi, new { @class = "form-control", placeholder = "Nhập địa chỉ của bạn" })
+                        @Html.ValidationMessageFor(model => model.DChi, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="mb-3 row">
+                    <label class="col-sm-4 col-form-label"><strong>Số điện thoại:</strong></label>
+                    <div class="col-sm-8">
+                        @Html.TextBoxFor(model => model.SDT, new { @class = "form-control", placeholder = "Nhập số điện thoại của bạn" })
+                        @Html.ValidationMessageFor(model => model.SDT, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="mb-3 row">
+                    <label class="col-sm-4 col-form-label"><strong>Email:</strong></label>
+                    <div class="col-sm-8">
+                        @Html.TextBoxFor(model => model.Email, new { @class = "form-control", placeholder = "Nhập email của bạn" })
+                        @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="mb-3 row">
+                    <label class="col-sm-4 col-form-label"><strong>Lương:</strong></label>
+                    <div class="col-sm-8">
+                        @Html.TextBoxFor(model => model.Luong, new { @class = "form-control", placeholder = "Nhập Lương của bạn" })
+                        @Html.ValidationMessageFor(model => model.Luong, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="mb-3 row">
+                    <label class="col-sm-4 col-form-label"><strong>Chức vụ:</strong></label>
+                    <div class="col-sm-8">
+                        @Html.DropDownListFor(
+                            model => model.ChucVu,
+                            new List<SelectListItem>
+                            {
+                                new SelectListItem { Value = "Quản lý", Text = "Quản lý" },
+                                new SelectListItem { Value = "Nhân viên bán hàng", Text = "Nhân viên bán hàng" },
+                                new SelectListItem { Value = "Nhân viên kho", Text = "Nhân viên kho" },
+                                new SelectListItem { Value = "Nhân viên kế toán", Text = "Nhân viên kế toán" }
+                            },
+                            "Chọn chức vụ", // Placeholder mặc định
+                            new { @class = "form-control" }
+                        )
+                        @Html.ValidationMessageFor(model => model.ChucVu, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="menu-list__item menu-list__item--signin">Thêm Nhân Viên</button>
+                    <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">Quay lại</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Validation -->
+<script src="https://ajax.aspnetcdn.com/ajax/jquery.validate/1.9.0/jquery.validate.min.js"></script>
+<script src="https://ajax.aspnetcdn.com/ajax/jquery.validate.unobtrusive/3.2.5/jquery.validate.unobtrusive.min.js"></script>

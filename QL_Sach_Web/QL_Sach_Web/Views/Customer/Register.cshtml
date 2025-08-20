@@ -1,0 +1,47 @@
+﻿@model QL_Sach_Web.Models.TAIKHOAN
+
+@{
+    ViewBag.Title = "Register";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+<div class="container my-5">
+    <div class="login-container mx-auto p-4 shadow-lg bg-white rounded">
+        <h2 class="text-center text-primary mb-4">Đăng ký tài khoản</h2>
+        @using (Html.BeginForm("Register", "Customer", FormMethod.Post))
+        {
+            @* Ẩn trường role để mặc định là "user" *@
+            <input type="hidden" name="role" value="user" />
+
+            <!-- Username -->
+            <div class="mb-3">
+                @Html.LabelFor(model => model.UserName, "Tên đăng nhập", new { @class = "form-label" })
+                @Html.TextBoxFor(model => model.UserName, new { @class = "form-control", placeholder = "Nhập tên đăng nhập" })
+                @Html.ValidationMessageFor(model => model.UserName, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+                @Html.LabelFor(model => model.PassWord, "Mật khẩu", new { @class = "form-label" })
+                @Html.TextBoxFor(model => model.PassWord, new { @class = "form-control", type = "password", placeholder = "Nhập mật khẩu" })
+                @Html.ValidationMessageFor(model => model.PassWord, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Retype Password -->
+            <div class="mb-3">
+                @Html.Label("Nhập lại mật khẩu", new { @class = "form-label", @for = "retypePassword" })
+                @Html.TextBox("retypePassword", "", new { @class = "form-control", type = "password", placeholder = "Nhập lại mật khẩu" })
+                @Html.ValidationMessage("retypePassword", "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary">Đăng ký</button>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Validation Scripts -->
+<script src="https://ajax.aspnetcdn.com/ajax/jquery.validate/1.19.5/jquery.validate.min.js"></script>
+<script src="https://ajax.aspnetcdn.com/ajax/jquery.validate.unobtrusive/3.2.11/jquery.validate.unobtrusive.min.js"></script>

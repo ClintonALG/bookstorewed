@@ -1,0 +1,42 @@
+﻿@model List<QL_Sach_Web.Models.TK_KHACHHANG>
+@{
+    ViewBag.Title = "DanhSach_KH";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">Danh Sách Khách Hàng</h2>
+
+    <table class="table table-bordered border-dark table-striped table-hover text-center align-middle">
+        <thead class="table-primary">
+            <tr>
+                <th>Mã khách hàng</th>
+                <th>Họ và Tên</th>
+                <th>SDT</th>
+                <th>Địa chỉ</th>
+                <th>Email</th>
+                <th>Chỉnh sửa</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var khachHang in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(m => khachHang.KHACHHANG.MaKhach)</td>
+                    <td>
+                        <a href="/NhanVien/Detail_KH?Makhach=@khachHang.KHACHHANG.MaKhach">@Html.DisplayFor(m => khachHang.KHACHHANG.HoVaTen)</a>
+                    </td>
+                    <td>@Html.DisplayFor(m => khachHang.KHACHHANG.SDT)</td>
+                    <td>@Html.DisplayFor(m => khachHang.KHACHHANG.DChi)</td>
+                    <td>@Html.DisplayFor(m => khachHang.KHACHHANG.Email)</td>
+                    <td>
+                        <button class="btn btn-primary">
+                            <a href="/NhanVien/Delete_KH?Makhach=@khachHang.KHACHHANG.MaKhach" style="color: black; text-decoration: none;">Xóa</a>
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
